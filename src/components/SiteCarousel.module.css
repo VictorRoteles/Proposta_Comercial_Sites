@@ -1,0 +1,119 @@
+/* ═══════════════════════════════════════
+   3-CARD SHOWCASE — identico à referência
+   Central: grande, brilhante
+   Laterais: menores, escurecidas, cortadas
+═══════════════════════════════════════ */
+
+.scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+  background: transparent;
+}
+
+/* ── Base card ── */
+.card {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    width 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    height 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    filter 0.55s ease,
+    border-radius 0.55s ease;
+}
+
+/* ── CENTER — large, bright, sharp corners ── */
+.center {
+  width: 52%;
+  height: 100%;
+  border-radius: 16px;
+  filter: brightness(1);
+  z-index: 2;
+  cursor: default;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.1),
+    0 32px 80px rgba(0,0,0,0.7);
+}
+
+/* ── SIDE cards — narrower, dark, rounded, clipped ── */
+.left,
+.right {
+  width: 26%;
+  height: 88%;
+  border-radius: 14px;
+  filter: brightness(0.38) saturate(0.6);
+  z-index: 1;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+.left  {
+  border-radius: 14px 0 0 14px;
+  /* clip right edge into center */
+  clip-path: inset(0 -1px 0 0 round 14px 0 0 14px);
+}
+.right {
+  border-radius: 0 14px 14px 0;
+  clip-path: inset(0 0 0 -1px round 0 14px 14px 0);
+}
+
+.left:hover,
+.right:hover {
+  filter: brightness(0.55) saturate(0.75);
+}
+
+/* ── Media (video or img) ── */
+.media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Label on center card ── */
+.label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 32px 20px 18px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.niche {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #c8ff00;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .center { width: 60%; }
+  .left, .right { width: 20%; }
+}
+
+@media (max-width: 640px) {
+  .center { width: 78%; border-radius: 12px; }
+  .left, .right { width: 11%; border-radius: 10px; }
+}

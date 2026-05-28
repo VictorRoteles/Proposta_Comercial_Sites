@@ -1,0 +1,55 @@
+.section { padding: 120px 48px; background: var(--bg2); }
+
+.header { text-align: center; margin-bottom: 72px; }
+.label { font-size: 11px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; }
+.title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; }
+.title span { color: var(--accent); }
+
+.cardWrap { max-width: 700px; margin: 0 auto; }
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(200,255,0,0.25);
+  padding: 64px;
+  position: relative; overflow: hidden;
+}
+.card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent);
+}
+
+.cardLabel { font-size: 11px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; }
+.cardTitle { font-size: 24px; font-weight: 800; margin-top: 16px; }
+
+.list { margin-top: 32px; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.list li {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 15px; color: var(--muted);
+}
+.list li::before {
+  content: ''; width: 6px; height: 6px;
+  background: var(--accent); flex-shrink: 0;
+}
+
+.divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+.priceRow { display: flex; align-items: baseline; gap: 8px; }
+.currency { font-size: 20px; font-weight: 700; color: var(--muted); }
+.amount { font-size: 72px; font-weight: 900; letter-spacing: -3px; color: var(--accent); }
+
+.note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+.cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 40px; padding: 16px 32px;
+  background: var(--accent); color: #000;
+  font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(200,255,0,0.25); }
+
+@media (max-width: 768px) {
+  .section { padding: 80px 24px; }
+  .card { padding: 36px 28px; }
+  .amount { font-size: 56px; }
+}

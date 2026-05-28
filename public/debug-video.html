@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { background: #000; color: #fff; font-family: monospace; padding: 20px; }
+canvas { border: 1px solid #333; display: block; margin: 10px 0; }
+#info { font-size: 14px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<h2>Laptop Mockup Video Debug</h2>
+<video id="v" src="/laptop-mockup.mp4" controls style="width:640px;display:block"></video>
+<canvas id="c" width="8" height="8" style="width:80px;height:80px;image-rendering:pixelated"></canvas>
+<div id="info"></div>
+
+<script>
+const v = document.getElementById('v')
+const c = document.getElementById('c')
+const ctx = c.getContext('2d')
+const info = document.getElementById('info')
+
+function sample() {
+  if (v.readyState < 2) return
+  ctx.drawImage(v, 0, 0, 8, 8)
+  const px = ctx.getImageData(3, 3, 2, 2).data
+  const brightness = (px[0]+px[1]+px[2]+px[4]+px[5]+px[6])/6
+  const r = px[0], g = px[1], b = px[2]
+  const greenness = g - Math.max(r, b)
+  info.innerHTML = `
+    Time: ${v.currentTime.toFixed(3)}s / ${v.duration?.toFixed(3)}s<br>
+    Center pixel RGB: ${r}, ${g}, ${b}<br>
+    Brightness: ${brightness.toFixed(1)}<br>
+    Greenness: ${greenness.toFixed(1)}<br>
+    Status: ${brightness < 30 ? '🔴 DARK (lid closed)' : greenness > 40 ? '🟢 GREEN SCREEN' : '⚪ Laptop frame'}
+  `
+  requestAnimationFrame(sample)
+}
+
+v.addEventListener('play', sample)
+</script>
+</body>
+</html>

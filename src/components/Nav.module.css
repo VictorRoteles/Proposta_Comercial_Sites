@@ -1,0 +1,22 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,10,0.75);
+}
+
+.logo {
+  font-size: 13px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--accent);
+}
+
+.tag {
+  font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .nav { padding: 16px 20px; }
+  .tag { display: none; }
+}
